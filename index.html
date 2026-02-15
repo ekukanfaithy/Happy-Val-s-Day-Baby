@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+#welcomeMessage{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(255,182,193,0.9);
+display:none;
+align-items:center;
+justify-content:center;
+font-size:3rem;
+color:white;
+z-index:999;
+opacity:0;
+transition:opacity 1s;
+text-align:center;
+}
+
+/* BODY */
+body{
+margin:0;
+font-family:'Segoe UI',sans-serif;
+background-image:url("Asset/imagess/love.jpeg");
+background-size:contain;
+background-position:center;
+background-repeat:no-repeat;
+background-attachment:fixed;
+overflow-x:hidden;
+background-color:#ffd6ec;
+}
+
+/* LOCK SCREEN */
+#lockScreen{
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+background:linear-gradient(135deg,#ff7eb3,#ffd36e);
+text-align:center;
+color:white;
+}
+
+.lock-box{
+background:rgba(255,255,255,0.2);
+padding:40px;
+border-radius:25px;
+backdrop-filter:blur(15px);
+}
+
+.lock-box input{
+padding:12px;
+border:none;
+border-radius:10px;
+width:100%;
+margin-top:10px;
+}
+
+.lock-box button{
+padding:12px 20px;
+border:none;
+border-radius:20px;
+margin-top:10px;
+cursor:pointer;
+}
+
+/* SITE */
+#site{
+display:none;
+padding:30px;
+max-width:800px;
+margin:auto;
+animation:fadeIn 2s ease forwards;
+}
+
+@keyframes fadeIn{
+from{opacity:0; transform:scale(0.9);}
+to{opacity:1; transform:scale(1);}
+}
+
+header{text-align:center;}
+header h1{color:#ff4f9f;}
+
+.note{
+background:white;
+padding:20px;
+border-radius:20px;
+margin:15px 0;
+box-shadow:0 10px 30px rgba(0,0,0,0.1);
+}
+
+/* MEMORY + MEDIA */
+.memory,.media{
+width:100%;
+border-radius:15px;
+margin:15px 0;
+}
+
+/* HEART */
+.heart{
+position:fixed;
+width:20px;
+height:20px;
+background:#ff6fae;
+transform:rotate(45deg);
+animation:floatUp linear infinite;
+}
+
+.heart::before,
+.heart::after{
+content:"";
+width:20px;
+height:20px;
+background:#ff6fae;
+border-radius:50%;
+position:absolute;
+}
+
+.heart::before{top:-10px; left:0;}
+.heart::after{left:-10px; top:0;}
+
+@keyframes floatUp{
+from{transform:translateY(100vh) rotate(45deg);}
+to{transform:translateY(-10vh) rotate(45deg);}
+}
+
+.sparkle{
+position:fixed;
+width:5px;
+height:5px;
+background:white;
+border-radius:50%;
+box-shadow:0 0 10px white;
+animation:twinkle 3s infinite ease-in-out;
+}
+
+@keyframes twinkle{
+0%,100%{opacity:0;}
+50%{opacity:1;}
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="lockScreen">
+<div class="lock-box">
+<h2>For Baby Only 💖</h2>
+<input type="password" id="password" placeholder="Your name">
+<br>
+<button onclick="unlock()">Open</button>
+</div>
+</div>
+
+<div id="welcomeMessage">
+<h1 id="typing"></h1>
+</div>
+
+<div id="site">
+
+<header>
+<h1>Kenechukwu Joshua Okata 💕</h1>
+<p>This little corner of the internet was made just for you</p>
+</header>
+
+<h2 id="countdown"></h2>
+
+<div class="note">You feel like peace in a world that never stops moving.</div>
+<div class="note">Loving you has been the softest thing I've ever done.</div>
+<div class="note">Even forever doesn’t feel long enough with you.</div>
+<div class="note">You are my calm, my chaos, my home.</div>
+
+<h3>Our Memories 📸</h3>
+<img src="Asset/imagess/love.jpeg" class="memory">
+<img src="Asset/imagess/WhatsApp Image 2026-02-13 at 11.03.51.jpeg" class="memory">
+
+<h3>Little Moments 🎥</h3>
+<video controls class="media stop-bg">
+
+<source src="Asset/videos/WhatsApp Video 2026-02-13 at 11.04.15.mp4" type="video/mp4">
+</video>
+
+<h3>Songs That Feel Like Us 🎶</h3>
+<audio controls class="media stop-bg">
+
+<source src="Asset/musics/HER_-_Best_Part_CeeNaija.com_.mp3" type="audio/mp3">
+</audio>
+
+<footer>
+Forever yours,<br>
+<strong>your baby, Faith 💖</strong>
+</footer>
+
+</div>
+
+<audio id="bgMusic" loop>
+<source src="Asset/musics/Moses_Bliss_-_For_Life_CeeNaija.com_.mp3" type="audio/mp3">
+</audio>
+
+<script>
+
+function unlock(){
+if(document.getElementById("password").value==="Kene"){
+
+let lock=document.getElementById("lockScreen");
+let welcome=document.getElementById("welcomeMessage");
+let textBox=document.getElementById("typing");
+let site=document.getElementById("site");
+let bg=document.getElementById("bgMusic");
+
+textBox.innerHTML="";
+
+lock.style.display="none";
+welcome.style.display="flex";
+welcome.style.opacity="1";
+
+let text="Welcome Baby 💖";
+let i=0;
+
+function type(){
+if(i<text.length){
+textBox.innerHTML+=text.charAt(i);
+i++;
+setTimeout(type,100);
+}
+}
+type();
+
+bg.play();
+
+setTimeout(()=>{
+welcome.style.opacity="0";
+site.style.display="block";
+setTimeout(()=>{welcome.style.display="none";},1000);
+},3000);
+
+}
+}
+
+/* NEXT VALENTINE AUTO */
+setInterval(function(){
+let now=new Date();
+let year=now.getFullYear();
+let val=new Date("Feb 14 "+year);
+
+if(now>val){
+val=new Date("Feb 14 "+(year+1));
+}
+
+let d=val-now;
+
+let days=Math.floor(d/(1000*60*60*24));
+let hrs=Math.floor((d%(1000*60*60*24))/(1000*60*60));
+let mins=Math.floor((d%(1000*60*60))/(1000*60));
+let secs=Math.floor((d%(1000*60))/1000);
+
+document.getElementById("countdown").innerHTML=
+days+"d "+hrs+"h "+mins+"m "+secs+"s until Valentine's 💖";
+},1000);
+
+/* HEARTS */
+function createHeart(){
+let h=document.createElement("div");
+h.className="heart";
+h.style.left=Math.random()*100+"vw";
+h.style.animationDuration=(6+Math.random()*5)+"s";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),11000);
+}
+setInterval(createHeart,800);
+
+/* SPARKLES */
+function sparkle(){
+let s=document.createElement("div");
+s.className="sparkle";
+s.style.left=Math.random()*100+"vw";
+s.style.top=Math.random()*100+"vh";
+document.body.appendChild(s);
+setTimeout(()=>s.remove(),3000);
+}
+setInterval(sparkle,400);
+
+/* STOP BG MUSIC WHEN MEDIA PLAYS */
+let bgMusic = document.getElementById("bgMusic");
+
+document.querySelectorAll(".stop-bg").forEach(function(media){
+
+media.addEventListener("play",function(){
+bgMusic.pause();
+});
+
+media.addEventListener("pause",function(){
+bgMusic.play().catch(()=>{});
+});
+
+media.addEventListener("ended",function(){
+bgMusic.play().catch(()=>{});
+});
+
+});
+
+
+</script>
+
+</body>
+</html>
+
+
